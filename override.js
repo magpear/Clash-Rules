@@ -1,5 +1,44 @@
 function main(config) {
-  return applySyncedClashRules(config);
+  const group = "FlyintPro";
+  if (!Array.isArray(config.rules) || !config["proxy-groups"]?.some(item => item.name === group)) {
+    return applySyncedClashRules(config);
+  }
+
+  const provider = "clash-rules-windows-game-direct";
+  const url = "https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.1/rules/windows-game-direct.yaml";
+  const reference = "RULE-SET," + provider + ",DIRECT";
+  const existing = config["rule-providers"]?.[provider];
+  if (existing && existing.url !== url) throw new Error("Windows game rule provider name already in use.");
+
+  config.rules = config.rules.filter(rule => rule !== reference);
+  const synced = applySyncedClashRules(config);
+  synced["rule-providers"] = {
+    ...synced["rule-providers"],
+    [provider]: {
+      type: "http", behavior: "classical", format: "yaml",
+      url, proxy: group, path: existing?.path || "./rules/clash-rules-sync/windows-game-direct.yaml",
+      interval: 3600,
+      payload: [
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/](?:Program Files(?: \\(x86\\))?[\\\\/])?WeGame[\\\\/]",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]WeGameApps[\\\\/]英雄联盟(?:（含经典模式）)?[\\\\/]",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]WeGameApps[\\\\/]rail_apps[\\\\/]DeltaForce(?:\\(2001918\\))?[\\\\/]",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]WeGameApps[\\\\/]downloading[\\\\/]",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]WeGameApps[\\\\/]common_apps[\\\\/]",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]Program Files[\\\\/]AntiCheatExpert[\\\\/]ACE-Service64\\.exe$",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]Program Files[\\\\/]AntiCheatExpert[\\\\/]SGuard[\\\\/]x64[\\\\/]SGuardSvc64\\.exe$",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]Program Files[\\\\/]AntiCheatExpert[\\\\/]SGuard[\\\\/]x64[\\\\/]SGuardUpdate64\\.exe$",
+        "DOMAIN-SUFFIX,wegame.com.cn",
+        "DOMAIN-SUFFIX,wegame.com",
+        "DOMAIN-SUFFIX,wegame.qq.com",
+        "DOMAIN-SUFFIX,wegame.gtimg.com",
+        "DOMAIN-SUFFIX,df.qq.com",
+        "DOMAIN-SUFFIX,lol.qq.com"
+      ],
+    },
+  };
+  if (synced["find-process-mode"] === "off") synced["find-process-mode"] = "strict";
+  synced.rules = [reference, ...synced.rules];
+  return synced;
 }
 
 function applySyncedClashRules(config, originalWindowsRules) {

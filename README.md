@@ -1,6 +1,16 @@
 # Clash-Rules
 
-Windows Clash Verge Rev 與 Android FlClash 0.9.4 共用的 Mihomo 分流規則。規則以 HTTP rule-provider 每 3600 秒更新。既有 Raw URL 繼續使用。
+## Windows v1.0.1
+
+Windows 版覆写新增 WeGame、三角洲行动和英雄联盟直连。规则在原订阅规则之前匹配，覆盖标准 WeGame 客户端目录、两款游戏的 WeGame 安装目录、下载目录、共享组件、指定反作弊服务以及游戏专用站点。路径匹配适用于不同盘符。非标准安装位置可在当前订阅的本地规则中补充路径匹配。
+
+用于干净的 Windows 订阅时，可将下方脚本设置为订阅级覆写。已有本机覆写的 Windows 环境可保留原脚本，再合并其中的 Windows 游戏规则逻辑。规则集每小时检查更新，首次无法下载时可使用脚本内置规则。
+
+```text
+https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.1/override.js
+```
+
+下方安裝說明中的共用版連結指向 `main`。共用規則以 HTTP rule-provider 每 3600 秒更新。
 
 ## 安裝與更新
 
