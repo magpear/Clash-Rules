@@ -1,24 +1,78 @@
+// Clash-Rules for Windows v1.0.2
 function main(config) {
-  const group = "FlyintPro";
-  if (!Array.isArray(config.rules) || !config["proxy-groups"]?.some(item => item.name === group)) {
-    return applySyncedClashRules(config);
+  if (!Array.isArray(config.rules) ||
+      !config["proxy-groups"]?.some(group => group.name === "FlyintPro")) {
+    return config;
   }
 
-  const provider = "clash-rules-windows-game-direct";
-  const url = "https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.1/rules/windows-game-direct.yaml";
-  const reference = "RULE-SET," + provider + ",DIRECT";
-  const existing = config["rule-providers"]?.[provider];
-  if (existing && existing.url !== url) throw new Error("Windows game rule provider name already in use.");
-
-  config.rules = config.rules.filter(rule => rule !== reference);
-  const synced = applySyncedClashRules(config);
-  synced["rule-providers"] = {
-    ...synced["rule-providers"],
-    [provider]: {
-      type: "http", behavior: "classical", format: "yaml",
-      url, proxy: group, path: existing?.path || "./rules/clash-rules-sync/windows-game-direct.yaml",
-      interval: 3600,
-      payload: [
+  const windows = [
+    {
+      "file": "windows-eda-direct",
+      "policy": "DIRECT",
+      "payload": [
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/](?:[^\\\\/]+[\\\\/])*(?:嘉立创EDA|LCEDA-Pro|EasyEDA-Pro)[\\\\/]",
+        "PROCESS-NAME,lceda-pro.exe",
+        "DOMAIN-SUFFIX,lceda.cn",
+        "DOMAIN-SUFFIX,easyeda.com",
+        "DOMAIN-SUFFIX,jlc.com",
+        "DOMAIN-SUFFIX,jlcpcb.com",
+        "DOMAIN-SUFFIX,szlcsc.com",
+        "DOMAIN-SUFFIX,lcsc.com"
+      ]
+    },
+    {
+      "file": "windows-service-direct",
+      "policy": "DIRECT",
+      "payload": [
+        "DOMAIN-SUFFIX,scnu.edu.cn",
+        "DOMAIN,login.live.com",
+        "DOMAIN,login.microsoftonline.com",
+        "DOMAIN-SUFFIX,auth.xboxlive.com",
+        "DOMAIN,sisu.xboxlive.com",
+        "DOMAIN,api.minecraftservices.com",
+        "DOMAIN,api.mojang.com",
+        "DOMAIN,sessionserver.mojang.com",
+        "DOMAIN,textures.minecraft.net",
+        "DOMAIN,launchermeta.mojang.com",
+        "DOMAIN,launcher.mojang.com",
+        "DOMAIN,piston-meta.mojang.com",
+        "DOMAIN,piston-data.mojang.com",
+        "DOMAIN,libraries.minecraft.net",
+        "DOMAIN,resources.download.minecraft.net",
+        "DOMAIN,launchercontent.mojang.com",
+        "DOMAIN,bmclapi2.bangbang93.com",
+        "DOMAIN,bmclapi.bangbang93.com",
+        "DOMAIN,meta.fabricmc.net",
+        "DOMAIN,maven.fabricmc.net",
+        "DOMAIN,maven.neoforged.net",
+        "DOMAIN,maven.minecraftforge.net",
+        "DOMAIN,api.modrinth.com",
+        "DOMAIN,cdn.modrinth.com",
+        "DOMAIN,edge.forgecdn.net",
+        "DOMAIN,mediafilez.forgecdn.net"
+      ]
+    },
+    {
+      "file": "windows-dlsite",
+      "policy": "Clash-Rules-JP",
+      "udpGuard": true,
+      "payload": [
+        "DOMAIN-SUFFIX,dlsite.com",
+        "DOMAIN-SUFFIX,dlsite.jp"
+      ]
+    },
+    {
+      "file": "windows-game-direct",
+      "policy": "DIRECT",
+      "payload": [
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/](?:[^\\\\/]+[\\\\/])*steamapps[\\\\/]common[\\\\/]Deadlock[\\\\/]",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/](?:[^\\\\/]+[\\\\/])*AzurPromilia[\\\\/]",
+        "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/](?:[^\\\\/]+[\\\\/])*Hypergryph Launcher[\\\\/]",
+        "DOMAIN-SUFFIX,azurpromilia.manjuu.com",
+        "DOMAIN-SUFFIX,syncstation.manjuu.com",
+        "DOMAIN-SUFFIX,l2-syncstation.manjuu.com",
+        "DOMAIN-SUFFIX,hypergryph.com",
+        "DOMAIN-SUFFIX,hycdn.cn",
         "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/](?:Program Files(?: \\(x86\\))?[\\\\/])?WeGame[\\\\/]",
         "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]WeGameApps[\\\\/]英雄联盟(?:（含经典模式）)?[\\\\/]",
         "PROCESS-PATH-REGEX,(?i)^[a-z]:[\\\\/]WeGameApps[\\\\/]rail_apps[\\\\/]DeltaForce(?:\\(2001918\\))?[\\\\/]",
@@ -33,16 +87,85 @@ function main(config) {
         "DOMAIN-SUFFIX,wegame.gtimg.com",
         "DOMAIN-SUFFIX,df.qq.com",
         "DOMAIN-SUFFIX,lol.qq.com"
-      ],
-    },
-  };
-  if (synced["find-process-mode"] === "off") synced["find-process-mode"] = "strict";
-  synced.rules = [reference, ...synced.rules];
+      ]
+    }
+  ];
+  const edaDomains = ["lceda.cn","easyeda.com","jlc.com","jlcpcb.com","szlcsc.com","lcsc.com"];
+  const minecraftDns = [
+    "login.live.com",
+    "login.microsoftonline.com",
+    "+.auth.xboxlive.com",
+    "sisu.xboxlive.com",
+    "api.minecraftservices.com",
+    "api.mojang.com",
+    "sessionserver.mojang.com",
+    "textures.minecraft.net",
+    "launchermeta.mojang.com",
+    "launcher.mojang.com",
+    "piston-meta.mojang.com",
+    "piston-data.mojang.com",
+    "libraries.minecraft.net",
+    "resources.download.minecraft.net",
+    "launchercontent.mojang.com",
+    "bmclapi2.bangbang93.com",
+    "bmclapi.bangbang93.com",
+    "meta.fabricmc.net",
+    "maven.fabricmc.net",
+    "maven.neoforged.net",
+    "maven.minecraftforge.net",
+    "api.modrinth.com",
+    "cdn.modrinth.com",
+    "edge.forgecdn.net",
+    "mediafilez.forgecdn.net"
+  ];
+  const providerName = file => "clash-rules-" + file;
+  const ruleUrl = file => "https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.2/rules/" + file + ".yaml";
+  const windowsRules = windows.flatMap(({file, policy, udpGuard}) => {
+    const id = providerName(file);
+    const rule = "RULE-SET," + id + "," + policy;
+    return udpGuard ? [rule, "AND,((NETWORK,UDP),(RULE-SET," + id + ")),REJECT"] : [rule];
+  });
+
+  const priorProviders = config["rule-providers"] || {};
+  for (const {file} of windows) {
+    const current = priorProviders[providerName(file)];
+    if (current && current.url !== ruleUrl(file)) {
+      console.warn("A different Windows release is already applied. Apply this script to the original subscription.");
+      return config;
+    }
+  }
+
+  const existingRules = new Set(windowsRules);
+  const synced = applySyncedClashRules({...config, rules: config.rules.filter(rule => !existingRules.has(rule))});
+  if (!synced.rules.includes("RULE-SET,clash-rules-sync-gpt-proxy,GPT-Proxy") ||
+      !synced["proxy-groups"]?.some(group => group.name === "Clash-Rules-JP")) {
+    return config;
+  }
+
+  const providers = {...synced["rule-providers"]};
+  for (const {file,payload} of windows) {
+    const id = providerName(file);
+    providers[id] = {
+      type:"http", behavior:"classical", format:"yaml", url:ruleUrl(file), proxy:"FlyintPro",
+      path:providers[id]?.path || "./rules/clash-rules-sync/" + file + ".yaml", interval:3600, payload,
+    };
+  }
+  synced["rule-providers"] = providers;
+  synced.rules = [...windowsRules, ...synced.rules];
+  if (synced.dns?.enable) {
+    const policy = {...synced.dns["nameserver-policy"]};
+    for (const host of edaDomains) policy["+." + host] = "system";
+    for (const host of minecraftDns) policy[host] = "system";
+    for (const host of ["+.dlsite.com", "+.dlsite.jp"]) {
+      policy[host] = "https://1.1.1.1/dns-query#Clash-Rules-JP";
+    }
+    synced.dns["nameserver-policy"] = policy;
+  }
   return synced;
 }
 
-function applySyncedClashRules(config, originalWindowsRules) {
-  const raw = "https://raw.githubusercontent.com/moedream123-code/Clash-Rules/main/rules/";
+function applySyncedClashRules(config) {
+  const raw = "https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.2/rules/";
   const sources = [
   {
     "file": "proxy",
@@ -255,7 +378,7 @@ function applySyncedClashRules(config, originalWindowsRules) {
   let extraGroups = [];
   const names = new Set([...groups, ...proxies].map(item => item.name));
   if (!groups.some(group => group.name === gpt)) {
-    if (originalWindowsRules || fallbackGroups.some(group => names.has(group.name))) {
+    if (fallbackGroups.some(group => names.has(group.name))) {
       console.warn("Clash-Rules could not resolve the GPT-Proxy group.");
       return config;
     }
@@ -266,10 +389,15 @@ function applySyncedClashRules(config, originalWindowsRules) {
     ref("proxy", flyint),
     ref("direct", "DIRECT"),
     ref("proxy-scp", flyint),
-    ...(originalWindowsRules ? originalWindowsRules.slice(11, 18) : []),
+    "PROCESS-NAME,steam.exe,DIRECT",
+    "PROCESS-NAME,steamwebhelper.exe,DIRECT",
+    "PROCESS-NAME,steamservice.exe,DIRECT",
+    "PROCESS-NAME,QQ.exe,DIRECT",
+    "PROCESS-NAME,DeepSeek Harness.exe,DIRECT",
     ref("gpt-proxy", gpt),
     ref("direct-loopback", "DIRECT"),
-    ...(originalWindowsRules ? originalWindowsRules.slice(33, 35) : []),
+    "PROCESS-NAME,codex.exe,GPT-Proxy",
+    "PROCESS-NAME,ChatGPT.exe,GPT-Proxy",
     ref("reject", "REJECT"),
   ];
   const protect = (file, policy) => [ref(file, policy), udpGuard(file)];
@@ -295,12 +423,6 @@ function applySyncedClashRules(config, originalWindowsRules) {
     originalRules = rules.slice(previousPrefix.length);
   } else if (startsWith(oldPrefix)) {
     originalRules = rules.slice(oldPrefix.length);
-  } else if (originalWindowsRules) {
-    if (!startsWith(originalWindowsRules)) {
-      console.warn("Clash-Rules could not identify the original Windows rule prefix.");
-      return config;
-    }
-    originalRules = rules.slice(originalWindowsRules.length);
   }
   if (originalRules.some(rule => typeof rule === "string" && /^RULE-SET,clash-rules-sync-/.test(rule))) {
     console.warn("Clash-Rules found an existing injection in a different order.");

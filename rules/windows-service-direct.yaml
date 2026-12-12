@@ -1,0 +1,27 @@
+payload:
+  - DOMAIN-SUFFIX,scnu.edu.cn
+  - DOMAIN,login.live.com
+  - DOMAIN,login.microsoftonline.com
+  - DOMAIN-SUFFIX,auth.xboxlive.com
+  - DOMAIN,sisu.xboxlive.com
+  - DOMAIN,api.minecraftservices.com
+  - DOMAIN,api.mojang.com
+  - DOMAIN,sessionserver.mojang.com
+  - DOMAIN,textures.minecraft.net
+  - DOMAIN,launchermeta.mojang.com
+  - DOMAIN,launcher.mojang.com
+  - DOMAIN,piston-meta.mojang.com
+  - DOMAIN,piston-data.mojang.com
+  - DOMAIN,libraries.minecraft.net
+  - DOMAIN,resources.download.minecraft.net
+  - DOMAIN,launchercontent.mojang.com
+  - DOMAIN,bmclapi2.bangbang93.com
+  - DOMAIN,bmclapi.bangbang93.com
+  - DOMAIN,meta.fabricmc.net
+  - DOMAIN,maven.fabricmc.net
+  - DOMAIN,maven.neoforged.net
+  - DOMAIN,maven.minecraftforge.net
+  - DOMAIN,api.modrinth.com
+  - DOMAIN,cdn.modrinth.com
+  - DOMAIN,edge.forgecdn.net
+  - DOMAIN,mediafilez.forgecdn.net

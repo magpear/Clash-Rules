@@ -1,0 +1,9 @@
+payload:
+  - PROCESS-PATH-REGEX,(?i)^[a-z]:[\\/](?:[^\\/]+[\\/])*(?:嘉立创EDA|LCEDA-Pro|EasyEDA-Pro)[\\/]
+  - PROCESS-NAME,lceda-pro.exe
+  - DOMAIN-SUFFIX,lceda.cn
+  - DOMAIN-SUFFIX,easyeda.com
+  - DOMAIN-SUFFIX,jlc.com
+  - DOMAIN-SUFFIX,jlcpcb.com
+  - DOMAIN-SUFFIX,szlcsc.com
+  - DOMAIN-SUFFIX,lcsc.com
