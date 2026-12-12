@@ -1,6 +1,6 @@
-# Clash-Rules Windows v1.0.2
+# Clash-Rules Windows v1.0.3
 
-Windows 上的 Clash Verge Rev / Mihomo 覆写，适用于包含 `FlyintPro` 策略组的订阅。当前版本汇总电脑自定义分流，可作为换机和回退备份。
+Windows 上的 Clash Verge Rev / Mihomo 覆写，适用于包含 `FlyintPro` 策略组的订阅。当前版本汇总电脑自定义分流，可作为换机和回退备份。Windows 版使用 13 个规则集，Niconico 保留网站、播放和直播域名。
 
 | 匹配对象 | 策略 |
 | --- | --- |
@@ -17,7 +17,7 @@ Windows 上的 Clash Verge Rev / Mihomo 覆写，适用于包含 `FlyintPro` 策
 使用 Clash Verge Rev 的订阅级脚本，将此版本覆写应用到原始的 FlyintPro 订阅。已有电脑本地脚本可保留用于回退。迁移时切换脚本后重新更新原始订阅，对旧脚本生成的配置直接套用新版可能遇到规则集同名冲突。
 
 ```text
-https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.2/override.js
+https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.3/override.js
 ```
 
 规则集使用 Mihomo HTTP rule-provider，每小时检查一次，首次离线时使用脚本内置规则。指定 EDA 和 Minecraft 域名由系统 DNS 解析，DLsite 和 Niconico 使用日本组解析。策略组从订阅现有节点生成。同名 GPT 策略组可沿用订阅设置。

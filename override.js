@@ -1,4 +1,4 @@
-// Clash-Rules for Windows v1.0.2
+// Clash-Rules for Windows v1.0.3
 function main(config) {
   if (!Array.isArray(config.rules) ||
       !config["proxy-groups"]?.some(group => group.name === "FlyintPro")) {
@@ -119,7 +119,7 @@ function main(config) {
     "mediafilez.forgecdn.net"
   ];
   const providerName = file => "clash-rules-" + file;
-  const ruleUrl = file => "https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.2/rules/" + file + ".yaml";
+  const ruleUrl = file => "https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.3/rules/" + file + ".yaml";
   const windowsRules = windows.flatMap(({file, policy, udpGuard}) => {
     const id = providerName(file);
     const rule = "RULE-SET," + id + "," + policy;
@@ -165,7 +165,7 @@ function main(config) {
 }
 
 function applySyncedClashRules(config) {
-  const raw = "https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.2/rules/";
+  const raw = "https://raw.githubusercontent.com/magpear/Clash-Rules/windows-v1.0.3/rules/";
   const sources = [
   {
     "file": "proxy",
@@ -223,28 +223,6 @@ function applySyncedClashRules(config) {
     "payload": []
   },
   {
-    "file": "apps-gpt",
-    "payload": [
-      "PROCESS-NAME,com.openai.chatgpt"
-    ]
-  },
-  {
-    "file": "apps-sensitive",
-    "payload": [
-      "PROCESS-NAME,com.instagram.android",
-      "PROCESS-NAME,com.instagram.lite",
-      "PROCESS-NAME,com.twitter.android",
-      "PROCESS-NAME,com.facebook.katana",
-      "PROCESS-NAME,com.facebook.lite",
-      "PROCESS-NAME,com.facebook.orca",
-      "PROCESS-NAME,com.whatsapp",
-      "PROCESS-NAME,com.whatsapp.w4b",
-      "PROCESS-NAME,org.telegram.messenger",
-      "PROCESS-NAME,org.telegram.messenger.web",
-      "PROCESS-NAME,com.google.android.apps.bard"
-    ]
-  },
-  {
     "file": "sensitive-domains",
     "payload": [
       "DOMAIN-SUFFIX,threads.net",
@@ -291,8 +269,6 @@ function applySyncedClashRules(config) {
   {
     "file": "niconico-jp",
     "payload": [
-      "PROCESS-NAME,jp.nicovideo.android",
-      "PROCESS-NAME,jp.co.dwango.nicocas",
       "DOMAIN-SUFFIX,nicovideo.jp",
       "DOMAIN-SUFFIX,nimg.jp",
       "DOMAIN-SUFFIX,nico.ms",
@@ -403,8 +379,6 @@ function applySyncedClashRules(config) {
   const protect = (file, policy) => [ref(file, policy), udpGuard(file)];
   const gptIndex = oldPrefix.indexOf(ref("gpt-proxy", gpt));
   const prefixHead = [
-    ...protect("apps-gpt", gpt),
-    ...protect("apps-sensitive", sensitive),
     // Existing Windows DIRECT process rules still take precedence over domain-only matching.
     ...oldPrefix.slice(0, gptIndex),
     ...protect("sensitive-domains", sensitive),
@@ -465,7 +439,7 @@ function applySyncedClashRules(config) {
       type: "http",
       behavior: "classical",
       format: "yaml",
-      path: "./rules/clash-rules-sync/" + source.file + ".yaml",
+      path: source.file === "niconico-jp" ? "./rules/clash-rules-sync/niconico-jp-windows.yaml" : "./rules/clash-rules-sync/" + source.file + ".yaml",
       url,
       proxy: flyint,
       interval: 3600,
